@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<style>
+
+body {
+    background-color: pink;
+    text-align: center;
+    padding-top: 50px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    font-size: 60px;
+}
+
+p {
+    font-size: 22px;
+}
+
+button {
+    font-size: 22px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4f9a;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    margin: 8px;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.heart {
+    position: relative;
+    width: 35px;
+    height: 35px;
+    transform: rotate(-45deg);
+    background: #ff1744;
+    margin: 15px auto;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: #ff1744;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -18px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 18px;
+}
+
+#message {
+    font-size: 28px;
+    margin: 30px auto;
+    opacity: 0;
+    transition: opacity 1s;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 600px;
+}
+
+img {
+    width: 250px;
+    border-radius: 20px;
+    display: none;
+    margin: 20px auto;
+}
+
+#photoMessage {
+    margin-top: 20px;
+}
+
+#surprise {
+    margin-top: 30px;
+}
+
+.surpriseScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.envelope {
+    width: 300px;
+    height: 210px;
+    background: white;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: scale(0.2);
+    transition: all 1.2s ease;
+}
+
+.envelopeTop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 105px solid #ff4f9a;
+    transform-origin: top center;
+    transition: transform 1.2s ease;
+}
+
+.envelopeHeart {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: #ff1744;
+    transform: rotate(-45deg);
+    left: 131px;
+    top: 90px;
+}
+
+.envelopeHeart::before,
+.envelopeHeart::after {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: #ff1744;
+    border-radius: 50%;
+}
+
+.envelopeHeart::before {
+    top: -19px;
+    left: 0;
+}
+
+.envelopeHeart::after {
+    top: 0;
+    left: 19px;
+}
+
+.envelope.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.envelope.open .envelopeTop {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    width: 80%;
+    max-width: 750px;
+    max-height: 75%;
+    overflow-y: auto;
+    background: white;
+    padding: 45px;
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1.2s ease;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.letter h2 {
+    font-size: 42px;
+}
+
+.letter p {
+    font-size: 26px;
+    line-height: 1.6;
+}
+
+.letterHearts {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.smallHeart {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    background: #ff1744;
+    transform: rotate(-45deg);
+}
+
+.smallHeart::before,
+.smallHeart::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #ff1744;
+    border-radius: 50%;
+}
+
+.smallHeart::before {
+    top: -15px;
+    left: 0;
+}
+
+.smallHeart::after {
+    top: 0;
+    left: 15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+F&#252;r Antonia
+</h1>
+
+<p>
+Ich liebe dich und du bist alles f&#252;r mich mein panda
+</p>
+
+<img src="antonia.bild.jpeg" alt="Antonia">
+
+<button id="mainButton">
+Dr&#252;ck mich
+</button>
+
+<button id="photoButton">
+Noch etwas
+</button>
+
+<button id="loveButton">
+&#214;ffne deine &#220;berraschung
+</button>
+
+<div id="surprise"></div>
+
+<p id="photoMessage"></p>
+
+<p id="message"></p>
+
+<script>
+
+document.getElementById("mainButton").onclick = function() {
+
+    document.getElementById("message").textContent =
+        "Ich will dich und werde vieles daf\u00FCr tun, damit ich dich behalten kann.";
+
+    document.getElementById("message").style.opacity = "1";
+
+};
+
+
+document.getElementById("photoButton").onclick = function() {
+
+    document.querySelector("img").style.display = "block";
+
+    document.getElementById("photoMessage").textContent =
+        "Guck mal, wie s\u00FC\u00DF wir waren. Und da du hier drauf gedr\u00FCckt hast, vermisst du diese Zeit genau so wie ich. Aber wir k\u00F6nnten sogar eine noch bessere Zeit als das haben, wenn wir es schaffen.";
+
+};
+
+
+document.getElementById("loveButton").onclick = function() {
+
+    document.querySelector("h1").style.display = "none";
+    document.querySelector("body > p").style.display = "none";
+    document.querySelector("img").style.display = "none";
+    document.getElementById("mainButton").style.display = "none";
+    document.getElementById("photoButton").style.display = "none";
+    document.getElementById("loveButton").style.display = "none";
+    document.getElementById("message").style.display = "none";
+    document.getElementById("photoMessage").style.display = "none";
+
+    document.getElementById("surprise").innerHTML =
+
+        '<div class="surpriseScreen">' +
+
+            '<div class="envelope" id="envelope">' +
+
+                '<div class="envelopeTop"></div>' +
+                '<div class="envelopeHeart"></div>' +
+
+            '</div>' +
+
+        '</div>';
+
+    setTimeout(function() {
+
+        document.getElementById("envelope").classList.add("show");
+
+    }, 100);
+
+    setTimeout(function() {
+
+        document.getElementById("envelope").classList.add("open");
+
+    }, 1500);
+
+    setTimeout(function() {
+
+        document.getElementById("surprise").innerHTML =
+
+            '<div class="surpriseScreen">' +
+
+                '<div class="letter" id="letter">' +
+
+                    '<div class="heart"></div>' +
+
+                    '<h2>F&#252;r dich</h2>' +
+
+                    '<p>' +
+
+                        'Hi Schatz, ich habe das f&#252;r dich gemacht, um dir zu zeigen, wie wichtig du mir bist und wie sehr ich dich liebe.<br><br>' +
+
+                        'Das zu programmieren hat Stunden gebraucht. Ich wollte mich bei dir entschuldigen f&#252;r die ganzen Sachen, die ich gemacht und gesagt habe, weil es echt nicht richtig war. Aber ich wei&#223; jetzt, was richtig w&#228;re, wenn wir beide wieder zusammen w&#228;ren.<br><br>' +
+
+                        'Ich liebe dich &#252;ber alles, mehr als alles andere und f&#252;r immer. Und das werde ich dir auch zeigen und beweisen, wenn wir es schaffen.<br><br>' +
+
+                        'Du bist so ein perfektes M&#228;dchen und alles an dir ist einfach atemberaubend und wundervoll.<br><br>' +
+
+                        'Als ich sagte: wir beide f&#252;r immer, habe ich nicht unbedingt die Wahrheit gesagt. Also ich hoffe es schon, aber trotzdem war es mehr mein gr&#246;&#223;ter Wunsch.<br><br>' +
+
+                        'Mein gr&#246;&#223;ter und einziger Wunsch ist, dass wir beide, nur wir beide, haben und gl&#252;cklich zusammen sind, viel erleben und unser Leben zusammen genie&#223;en.<br><br>' +
+
+                        'Ich liebe dich, mein Panda. Und bitte behalte das in deinem Kopf.' +
+
+                    '</p>' +
+
+                    '<div class="letterHearts">' +
+
+                        '<div class="smallHeart"></div>' +
+                        '<div class="smallHeart"></div>' +
+                        '<div class="smallHeart"></div>' +
+
+                    '</div>' +
+
+                '</div>' +
+
+            '</div>';
+
+        setTimeout(function() {
+
+            document.getElementById("letter").classList.add("show");
+
+        }, 100);
+
+    }, 3000);
+
+};
+
+</script>
+
+</body>
+
+</html>
